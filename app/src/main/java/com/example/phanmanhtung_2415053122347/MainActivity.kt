@@ -31,6 +31,9 @@ class MainActivity : AppCompatActivity() {
         }
         binding_2347.rvDon.layoutManager = LinearLayoutManager(this)
         binding_2347.rvDon.adapter = adapter_2347
+        binding_2347.btnThem.setOnClickListener {
+            themDon_2347()
+        }
     }
     private fun chonDon_2347(ma:String){
         val don = danhSach_2347.firstOrNull { it.maDon_2347 == ma}?: return
@@ -48,5 +51,21 @@ class MainActivity : AppCompatActivity() {
                 Nhom: ${don.phanLoai_2347}
                 Tien goc: ${tien}
             """.trimIndent()).setPositiveButton("Dong", null).show()
+    }
+    private fun themDon_2347(){
+        val ten = binding_2347.edtTenKhach.text.toString().chuanHoaTen_2347()
+        val soLuong = binding_2347.edtSoLuong.text.toString().toIntOrNull()
+        if (ten.length !in 2..40|| soLuong == null || soLuong !in 1..9) return
+        soThuTu_2347++
+        val maDon = QuyTacDon_2347.taoMaDon_2347(soThuTu_2347)
+        val tenVietTat = ten.viettatTen_2347()
+        val phanLoaiNhom = QuyTacDon_2347.phanLoai_2347(soLuong)
+        val don = DonHang(maDon_2347 = maDon, tenKhach_2347 = ten, soLuong_2347 = soLuong, tenVietTat_2347 = tenVietTat, phanLoai_2347 = phanLoaiNhom)
+        danhSach_2347.add(don)
+        adapter_2347.notifyItemInserted(danhSach_2347.lastIndex)
+        binding_2347.edtTenKhach.text.clear()
+        binding_2347.edtSoLuong.text.clear()
+        binding_2347.edtSoLuong.error = null
+        binding_2347.edtTenKhach.error = null
     }
 }
