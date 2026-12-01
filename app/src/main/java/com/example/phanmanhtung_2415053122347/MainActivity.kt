@@ -55,6 +55,10 @@ class MainActivity : AppCompatActivity() {
     private fun themDon_2347(){
         val ten = binding_2347.edtTenKhach.text.toString().chuanHoaTen_2347()
         val soLuong = binding_2347.edtSoLuong.text.toString().toIntOrNull()
+        val tenHopLe = ten.length in 2..40
+        val luongHopLe = soLuong in 1..9 && soLuong!=null
+        binding_2347.edtSoLuong.error = if (luongHopLe) "" else "Vui long nhap so luong tu 1-9"
+        binding_2347.edtTenKhach.error = if (tenHopLe) "" else "Vui long nhap ten hop le"
         if (ten.length !in 2..40|| soLuong == null || soLuong !in 1..9) return
         soThuTu_2347++
         val maDon = QuyTacDon_2347.taoMaDon_2347(soThuTu_2347)
